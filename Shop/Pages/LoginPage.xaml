@@ -1,0 +1,52 @@
+﻿<Page x:Class="Shop.Pages.LoginPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Вход" Height="600" Width="900"
+      Background="{StaticResource BackgroundBrush}">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="400"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="{StaticResource PrimaryBrush}" CornerRadius="0,15,15,0">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="30">
+                <TextBlock Text="Designer" FontSize="48" FontWeight="Light" Foreground="White"/>
+                <TextBlock Text="Clothing" FontSize="48" FontWeight="Light" Foreground="White"/>
+                <TextBlock Text="элегантность в каждой детали" FontSize="14" Foreground="White" 
+                          Margin="0,20,0,0" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Column="1">
+            <Border Background="{StaticResource SurfaceBrush}" CornerRadius="15" 
+                    Margin="30" Padding="30">
+                <StackPanel>
+                    <TextBlock Text="Добро пожаловать" FontSize="32" FontWeight="Light" 
+                              Foreground="{StaticResource PrimaryBrush}" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Войдите в свой аккаунт" FontSize="14" 
+                              Foreground="{StaticResource TextSecondaryBrush}" 
+                              HorizontalAlignment="Center" Margin="0,5,0,30"/>
+
+                    <TextBlock Text="Логин" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    <TextBox x:Name="TxtLogin" Margin="0,0,0,15" Height="40"/>
+
+                    <TextBlock Text="Пароль" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    <PasswordBox x:Name="TxtPassword" Margin="0,0,0,20" Height="40"/>
+
+                    <Button x:Name="BtnLogin" Content="Войти" Click="BtnLogin_Click" 
+                           Height="45" Background="{StaticResource PrimaryBrush}" Foreground="White"/>
+
+                    <Button Content="Создать аккаунт" Click="BtnRegister_Click" 
+                           Height="45" Margin="0,10,0,0"/>
+
+                    <Border x:Name="ErrorBorder" Background="#FFE5E5" CornerRadius="8" Padding="10" 
+                            Margin="0,20,0,0" Visibility="Collapsed">
+                        <TextBlock x:Name="TxtErrorMessage" Foreground="#D32F2F" TextWrapping="Wrap"/>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
+    </Grid>
+</Page>

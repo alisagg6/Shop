@@ -1,0 +1,86 @@
+﻿<Window x:Class="Shop.Windows.CartWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавление в корзину" Height="450" Width="400"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="SingleBorderWindow"
+        Loaded="Window_Loaded">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Добавление в корзину" 
+                   FontSize="20" FontWeight="Light" Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1">
+            <Border Background="#F8F9FA" CornerRadius="10" Padding="15" Margin="0,0,0,20">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="80"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Background="White" CornerRadius="5" Height="80">
+                        <Image x:Name="ImgProduct" Stretch="Uniform" Margin="5"/>
+                    </Border>
+
+                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                        <TextBlock x:Name="TxtProductName" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="TxtPrice" FontSize="16" FontWeight="Bold" 
+                                  Foreground="{StaticResource PrimaryBrush}" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <TextBlock Text="Выберите размер" FontSize="14" FontWeight="SemiBold" Margin="0,10,0,10"/>
+
+            <ItemsControl x:Name="SizesItemsControl" Margin="0,0,0,20">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <RadioButton Content="{Binding SizeName}" 
+                                    GroupName="SizeGroup"
+                                    IsChecked="{Binding IsSelected}"
+                                    IsEnabled="{Binding IsAvailable}"
+                                    Margin="0,0,10,10"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Grid Margin="0,20,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="Количество:" VerticalAlignment="Center"/>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Left">
+                    <Button Content="−" Click="DecreaseQuantity_Click" Width="30" Height="30"/>
+                    <TextBlock x:Name="TxtQuantity" Text="1" Width="40" Height="30" 
+                              TextAlignment="Center" VerticalAlignment="Center"/>
+                    <Button Content="+" Click="IncreaseQuantity_Click" Width="30" Height="30"/>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+
+        <Grid Grid.Row="2" Margin="0,20,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0" Content="Отмена" Click="Cancel_Click" Margin="0,0,5,0" Height="35"/>
+            <Button Grid.Column="1" Content="Добавить" Click="AddToCart_Click" 
+                   Background="{StaticResource PrimaryBrush}" Foreground="White" Margin="5,0,0,0" Height="35"/>
+        </Grid>
+    </Grid>
+</Window>
